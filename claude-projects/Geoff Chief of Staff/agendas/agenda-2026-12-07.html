@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPS Specialist All Hands · December 7, 2026</title>
+  <style>
+    /* GLOBAL STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F4F6F9;
+      color: #16325C;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, #0070D2 0%, #00A1E0 100%);
+      color: white;
+      padding: 32px 40px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 12px rgba(0,112,210,0.25);
+    }
+    .page-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .page-header .subtitle {
+      font-size: 0.92rem;
+      opacity: 0.95;
+      font-weight: 400;
+    }
+
+    /* COLLAPSIBLE SECTIONS */
+    section {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+      padding: 0;
+    }
+    section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0070D2;
+      margin: 0;
+      padding: 18px 28px;
+      border-bottom: 2px solid #E4E9F0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    section h2:hover {
+      background: #F0F6FF;
+      border-radius: 8px 8px 0 0;
+    }
+    section.open h2 {
+      border-radius: 8px 8px 0 0;
+    }
+    section:not(.open) h2 {
+      border-bottom: none;
+      border-radius: 8px;
+    }
+    section h2 .chevron {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: #999;
+      transition: transform 0.2s;
+    }
+    section.open h2 .chevron {
+      transform: rotate(180deg);
+    }
+    .section-body {
+      display: none;
+      padding: 20px 28px 24px;
+    }
+    section.open .section-body {
+      display: block;
+    }
+
+    /* NEW HIRES & GUEST PRESENTERS */
+    .newhire-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .newhire-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border-radius: 8px;
+      border-left: 4px solid #00A1E0;
+    }
+    .newhire-photo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00A1E0;
+      flex-shrink: 0;
+    }
+    .newhire-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #16325C;
+    }
+    .newhire-title {
+      font-size: 0.82rem;
+      color: #444;
+      margin-top: 2px;
+    }
+    .newhire-team {
+      font-size: 0.78rem;
+      color: #0070D2;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* ANNOUNCEMENTS & OPEN DISCUSSION */
+    .ann-bullets {
+      list-style: disc;
+      padding-left: 22px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .ann-bullets li {
+      padding: 3px 0;
+    }
+    .ann-bullets ul {
+      list-style: circle;
+      padding-left: 20px;
+      margin-top: 4px;
+    }
+    .ann-bullets a {
+      color: #0070D2;
+      text-decoration: none;
+    }
+    .ann-bullets a:hover {
+      text-decoration: underline;
+    }
+
+    /* RECENT WINS */
+    .wins-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .wins-table th {
+      background: #0070D2;
+      color: white;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .wins-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #E4E9F0;
+      vertical-align: top;
+    }
+    .wins-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    .wins-table tr:hover td {
+      background: #EBF5FF;
+    }
+    .wins-table .total-row td {
+      font-weight: 700;
+      background: #EBF5FF;
+      border-top: 2px solid #0070D2;
+    }
+    .wins-table tr.wins-group td {
+      background: #16325C !important;
+      color: white;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .source-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 3px;
+      font-weight: 600;
+    }
+    .tag-act {
+      background: #D4E6FF;
+      color: #0050A0;
+    }
+    .tag-dsr {
+      background: #D7F5E3;
+      color: #006633;
+    }
+    .tag-dc {
+      background: #FFF0CC;
+      color: #7A5500;
+    }
+    .tag-io {
+      background: #F3E6FF;
+      color: #5C0099;
+    }
+    .wins-legend {
+      font-size: 0.78rem;
+      color: #706E6B;
+      margin-top: 10px;
+    }
+    .wins-legend span {
+      margin-right: 12px;
+    }
+
+    /* ACV SNAPSHOT */
+    .acv-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) {
+      .acv-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 560px) {
+      .acv-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+    .acv-card {
+      background: #F8FAFC;
+      border: 2px solid #E4E9F0;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .acv-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0070D2;
+      margin-bottom: 6px;
+    }
+    .acv-label {
+      font-size: 0.82rem;
+      color: #16325C;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .acv-progress {
+      font-size: 0.78rem;
+      color: #706E6B;
+    }
+    .acv-methodology {
+      font-size: 0.78rem;
+      color: #706E6B;
+      line-height: 1.6;
+      padding: 12px;
+      background: #F8FAFC;
+      border-radius: 6px;
+      border-left: 3px solid #0070D2;
+      margin-top: 16px;
+    }
+
+    /* SPECIALIST HIGHLIGHTS */
+    .highlight-group {
+      margin-bottom: 20px;
+    }
+    .highlight-group:last-child {
+      margin-bottom: 0;
+    }
+    .highlight-group h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #16325C;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #E4E9F0;
+    }
+    .highlight-list {
+      list-style: none;
+      padding: 0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .highlight-list li {
+      padding: 4px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+    .highlight-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #0070D2;
+      font-weight: 700;
+    }
+    .highlight-list a {
+      color: #0070D2;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+    .highlight-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* SAR UPDATE */
+    .sar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .sar-table th {
+      background: #0070D2;
+      color: white;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .sar-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #E4E9F0;
+      vertical-align: top;
+    }
+    .sar-table tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+    .sar-table tr:hover {
+      background: #EBF5FF;
+    }
+
+    /* T&E UPDATE */
+    .te-subtitle {
+      font-size: 0.85rem;
+      color: #706E6B;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .te-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .te-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 560px) {
+      .te-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .donut-wrap {
+      text-align: center;
+    }
+    .donut-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #16325C;
+      margin-top: 8px;
+    }
+    .te-note {
+      font-size: 0.78rem;
+      color: #706E6B;
+      margin-top: 14px;
+      text-align: right;
+    }
+    .te-note a {
+      color: #0070D2;
+      text-decoration: none;
+    }
+    .te-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .page-header { padding: 24px 20px; }
+      .page-header h1 { font-size: 1.4rem; }
+      section h2 { padding: 14px 20px; font-size: 1.05rem; }
+      .section-body { padding: 16px 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-header">
+      <h1>📋 GPS Specialist All Hands · December 7, 2026</h1>
+      <p class="subtitle">Every other Monday · 14-day wins window: Nov 24 – Dec 7</p>
+    </div>
+
+    <!-- NEW HIRES -->
+    <section id="new-hires">
+      <h2 onclick="toggleSection(this)">🎉 New Hires <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <div class="newhire-list">
+          <div class="newhire-item">
+            <div style="width:52px;height:52px;border-radius:50%;background:#0070D2;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.2rem;border:2px solid #00A1E0;">TE</div>
+            <div>
+              <div class="newhire-name">Tyler Edwards</div>
+              <div class="newhire-title">Forward Deployed Engineer</div>
+              <div class="newhire-team">Shelby Kivett's Team</div>
+            </div>
+          </div>
+          <div class="newhire-item">
+            <div style="width:52px;height:52px;border-radius:50%;background:#0070D2;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.2rem;border:2px solid #00A1E0;">GS</div>
+            <div>
+              <div class="newhire-name">Geoff Shellady</div>
+              <div class="newhire-title">Data Specialist</div>
+              <div class="newhire-team">Shelby Kivett's Team</div>
+            </div>
+          </div>
+          <div class="newhire-item">
+            <div style="width:52px;height:52px;border-radius:50%;background:#0070D2;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.2rem;border:2px solid #00A1E0;">DD</div>
+            <div>
+              <div class="newhire-name">Danny Dennin</div>
+              <div class="newhire-title">Forward Deployed Engineer</div>
+              <div class="newhire-team">Shelby Kivett's Team</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="announcements">
+      <h2 onclick="toggleSection(this)">📢 Announcements from Geoff and Paul <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <ul class="ann-bullets">
+          <li>GPS Specialist Planning on Thursday, Dec 10th
+            <ul>
+              <li>Complete the 3 minute survey (<a href="https://salesforce-internal.slack.com/archives/C01GN3ES1L5/p1796385603044589" target="_blank">post</a>)</li>
+            </ul>
+          </li>
+          <li>Next All Hands 12/21 - Conflict with Paul Tatum Meeting</li>
+          <li>Q3 Bonus - ramp payment Nov 30 + true up on Dec 31</li>
+          <li>(<a href="https://salesforce-internal.slack.com/archives/C01MWPRAYQY/p1796218525729369" target="_blank">post</a>) Meaning of Christmas Faithforce Event in McLean on Wednesday Dec 16th, 11-2PM
+            <ul>
+              <li>VTO, Lunch, Guest Speaker</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RECENT WINS -->
+    <section id="recent-wins">
+      <h2 onclick="toggleSection(this)">🏆 Recent Wins (Nov 24 – Dec 7) <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <table class="wins-table">
+          <thead>
+            <tr>
+              <th>Opportunity</th>
+              <th>Amount</th>
+              <th>Close Date</th>
+              <th>Contributors</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="wins-group">
+              <td colspan="4">ADD-ON BUSINESS</td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000W1IJpAAN" target="_blank">Austin Energy - Phase 2 EUC Customer Community Oracle DSS Replacement #UTILITIES #CX</a></td>
+              <td>$936,000</td>
+              <td>Dec 01</td>
+              <td>Andrew Donovan <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000bOyddAAC" target="_blank">INFA - Breakthrough T1D MDM (Linked to Renewal OP1253076)</a></td>
+              <td>$305,025</td>
+              <td>Nov 30</td>
+              <td>Peter Martinez <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000A5uF7AAJ" target="_blank">MD MDH - Enterprise Licensing and Regulatory Management Solution - Phase 2 (+50) 170UE #LPI #EXPAND #BDS-TB</a></td>
+              <td>$279,930</td>
+              <td>Nov 25</td>
+              <td>Andrew Donovan <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed000007kXPxAAM" target="_blank">SaskTel - Event Monitoring #SECURITY</a></td>
+              <td>$157,894</td>
+              <td>Nov 27</td>
+              <td>Thomas Saracene <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000Y3xcgAAB" target="_blank">NZ | Auckland Council | Field Service+ #WTD</a></td>
+              <td>~$149,047 ($229,302.88 AUD)</td>
+              <td>Dec 01</td>
+              <td>Troy Guenther <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000aA8u3AAC" target="_blank">FR - CNOEC - Core+MC+IA - Phase 3 add-on #PSDAY9 #BDS-PW</a></td>
+              <td>~$102,650 ($95,046.72 EUR)</td>
+              <td>Nov 23</td>
+              <td>Jean-Marie FEORE <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000XKEevAAH" target="_blank">FR - Region IDF RH - Sandbox +1 #scrappy #BDS-PW</a></td>
+              <td>~$75,248 ($69,673.88 EUR)</td>
+              <td>Nov 26</td>
+              <td>Jean-Marie FEORE <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed000007WQjKAAW" target="_blank">World Central Kitchen + 3 (13) Data Storage +3 (56) UE</a></td>
+              <td>$18,893</td>
+              <td>Dec 03</td>
+              <td>John Lim <span class="source-tag tag-act">Act</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000YEPPaAAP" target="_blank">World Food Program USA NPC Org - Add-on</a></td>
+              <td>$12,000</td>
+              <td>Nov 30</td>
+              <td>Andrew Cather <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr class="wins-group">
+              <td colspan="4">NEW BUSINESS</td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000cqt5lAAA" target="_blank">University of Missouri- Advancement +250A1E #ADV #Data Cloud #PULL</a></td>
+              <td>$987,583</td>
+              <td>Nov 30</td>
+              <td>Ben Chun <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000CPcWDAA1" target="_blank">UK - MC - NHSBT - Renewal 14m SMS</a></td>
+              <td>~$243,634 ($191,837.99 GBP)</td>
+              <td>Nov 30</td>
+              <td>Andrew Trisconi-Smith <span class="source-tag tag-dsr">DSR</span>, Josh Kahn <span class="source-tag tag-dc">DC</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000mnWkgAAE" target="_blank">DND - DDI - Drone Marketplace RFP - CC+4PS + PSFA + Commerce Cloud #COMMERCE</a></td>
+              <td>~$209,187 ($286,557.60 CAD)</td>
+              <td>Dec 01</td>
+              <td>Cole Sidhu <span class="source-tag tag-dsr">DSR</span>, Josh Kahn <span class="source-tag tag-dc">DC</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000ZSV7xAAH" target="_blank">UK - MC - Avon and Somerset  - 3 Forces South West - #VJ</a></td>
+              <td>~$209,024 ($164,585.89 GBP)</td>
+              <td>Nov 30</td>
+              <td>Andrew Trisconi-Smith <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed000000qvTdAAI" target="_blank">UK - MS - Avon and Somerset - VJ</a></td>
+              <td>~$184,575 ($145,334.40 GBP)</td>
+              <td>Nov 30</td>
+              <td>Andrew Trisconi-Smith <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000oAl0rAAC" target="_blank">MS (DCI) - DND - DDI - Drone Marketplace RFP - MS Anypoint Platform + SAP Pre Prod + SAP Prod #MULE</a></td>
+              <td>~$142,056 ($194,596.92 CAD)</td>
+              <td>Dec 01</td>
+              <td>Josh Kahn <span class="source-tag tag-dc">DC</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/0063y00001AjW9cAAF" target="_blank">UK - Avon and Somerset - VJPortalBobbi - PSS #Contact #Safe</a></td>
+              <td>~$118,368 ($93,203.05 GBP)</td>
+              <td>Nov 30</td>
+              <td>Andrew Trisconi-Smith <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000kCwaPAAS" target="_blank">UK- TAB- IWGC -MTW- Tableau Cloud(+2C +3E +∞V) , + Tab Cloud Plus (2C, 3E, 20V) + (Tab Next +2C) [BDR] -  #NEWLOGO</a></td>
+              <td>~$100,544 ($79,168.39 GBP)</td>
+              <td>Nov 30</td>
+              <td>Richard Boyd <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000Vlv95AAB" target="_blank">H. Hovnanian Family Foundation | BR | AVC - +25 NPC UE+ EC 2k Logins + Shield + MCA #NewLogo #BBFY27</a></td>
+              <td>$61,683</td>
+              <td>Nov 20</td>
+              <td>John Lim <span class="source-tag tag-act">Act</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000FBH05AAH" target="_blank">IE - SLK - GRAI - Slack Enterprise #KYC #SLACK #PULLFORWARDQ4</a></td>
+              <td>~$30,618 ($28,350.00 EUR)</td>
+              <td>Nov 27</td>
+              <td>Richard Boyd <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000LPt3dAAD" target="_blank">AU - Deakin - communications for admissions DSA #education cloud</a></td>
+              <td>~$11,814 ($18,176.00 AUD)</td>
+              <td>Nov 23</td>
+              <td>Troy Guenther <span class="source-tag tag-act">Act</span>, Kaushal Chaphekar <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr class="wins-group">
+              <td colspan="4">RENEWAL</td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/0063y00001ANfq7AAD" target="_blank">Peraton Inc. Renewal 91 MuleSoft</a></td>
+              <td>$1,123,248</td>
+              <td>Nov 30</td>
+              <td>Adam Sommers <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000ThPKJAA3" target="_blank">Riverside - AELA at Renewal #Signature</a></td>
+              <td>~$759,973 ($598,404.23 GBP)</td>
+              <td>Nov 25</td>
+              <td>Hans Castel <span class="source-tag tag-dsr">DSR</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000UUtllAAD" target="_blank">HSE Digital Renewal 12 MuleSoft</a></td>
+              <td>~$94,932 ($87,900.00 EUR)</td>
+              <td>Nov 30</td>
+              <td>Richard Boyd <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000nq8eoAAA" target="_blank">UK - MS - HSE Digital - Early Contract renewal from Consumption to vCore</a></td>
+              <td>~$16,174 ($14,976.00 EUR)</td>
+              <td>Nov 30</td>
+              <td>Andrew Trisconi-Smith <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr class="wins-group">
+              <td colspan="4">SOW</td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed00000OxBeLAAV" target="_blank">UK - Merseyside Police - Force Control Room Build Phase - CSG</a></td>
+              <td>~$787,111 ($619,772.46 GBP)</td>
+              <td>Nov 27</td>
+              <td>Andrew Cather <span class="source-tag tag-dc">DC</span></td>
+            </tr>
+            <tr class="wins-group">
+              <td colspan="4">SUCCESS PLAN</td>
+            </tr>
+            <tr>
+              <td><a href="https://salesforce.my.salesforce.com/006ed000009SvhJAAS" target="_blank">SO - VHI - Signature Success - MCE/MCP - Shadow</a></td>
+              <td>$97,000</td>
+              <td>Nov 30</td>
+              <td>Andrew Trisconi-Smith <span class="source-tag tag-io">IO</span></td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2"><strong>TOTAL: 26 wins</strong></td>
+              <td colspan="2"><strong>$7,214,211 USD</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="wins-legend">
+          <span><span class="source-tag tag-act">Act</span> = SE Activity Report</span>
+          <span><span class="source-tag tag-dsr">DSR</span> = Deal Support Request</span>
+          <span><span class="source-tag tag-dc">DC</span> = Deal Contribution</span>
+          <span><span class="source-tag tag-io">IO</span> = Influenced Opportunity</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACV SNAPSHOT -->
+    <section id="acv-snapshot">
+      <h2 onclick="toggleSection(this)">📊 ACV Snapshot (Q4 FY27) <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <div style="background:#FFF3CD;border-left:4px solid #F4A100;padding:14px;border-radius:6px;margin-bottom:20px;font-size:0.88rem;">
+          <strong>⚠️ Partial Data:</strong> Specialist-touched figures shown below reflect only the recent 2-week window (Nov 24 - Dec 7) and are significantly undercounted. A full YTD query across all specialist touches would provide the accurate attribution. GPS figures are authoritative.
+        </div>
+
+        <div class="acv-stats">
+          <div class="acv-card">
+            <div class="acv-value">$611.5M</div>
+            <div class="acv-label">GPS YTD ACV</div>
+            <div class="acv-progress">76.4% of $800M quota</div>
+          </div>
+          <div class="acv-card">
+            <div class="acv-value">~$7.3M</div>
+            <div class="acv-label">Specialist Touched (sample)</div>
+            <div class="acv-progress">25 unique opps (2-week)</div>
+          </div>
+          <div class="acv-card">
+            <div class="acv-value">—</div>
+            <div class="acv-label">GPS Q4 Closed ACV</div>
+            <div class="acv-progress">Query needs refinement</div>
+          </div>
+          <div class="acv-card">
+            <div class="acv-value">~$7.3M</div>
+            <div class="acv-label">Specialist Q4 Touch (sample)</div>
+            <div class="acv-progress">25 unique opps (2-week)</div>
+          </div>
+        </div>
+
+        <div class="acv-methodology">
+          <strong>Methodology:</strong> GPS YTD ACV from waterfall report 00Oed000002IpvlEAC (authoritative, Feb 1 - Dec 7: $611.5M).
+          Specialist-touched figures are <strong>partial samples</strong> from the Nov 24 - Dec 7 window only (25 unique opportunities from DC/DSR/IO sources).
+          To get accurate full-year specialist attribution, run queries for all specialist touches YTD across all three sources (Deal_Contribution__c, Influenced_Opportunity__c, Deal_Support_Request__c),
+          deduplicate by Opportunity ID, and sum Opportunity.Amount. GPS Q4 query returned anomalous result ($2.5B) and needs filter review.
+          Team roster: 43 active user IDs from canvas F0B3PMSMY81 (Nov 17 refresh). Q4 commit: $260M.
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALIST HIGHLIGHTS -->
+    <section id="highlights">
+      <h2 onclick="toggleSection(this)">⭐ Specialist Highlights <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <p style="color:#706E6B;font-size:0.88rem;margin-bottom:12px;">No highlights logged for the Nov 24 – Dec 7 window.</p>
+        <p style="font-size:0.88rem;"><a href="https://salesforce.enterprise.slack.com/lists/T34263EUF/F0773AHG95Z?view_id=View079R24ULLQ" target="_blank">View full activity tracker →</a></p>
+      </div>
+    </section>
+
+    <!-- SAR UPDATE -->
+    <section id="sar-update">
+      <h2 onclick="toggleSection(this)">📋 SAR Update <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <p style="color:#706E6B;font-size:0.88rem;">Data from <a href="https://salesforce.enterprise.slack.com/lists/T34263EUF/F08F3GSLB6E?view_id=View08FWRKV0P9" target="_blank">SAR tracker</a>. Contact individual assignees for status updates.</p>
+      </div>
+    </section>
+
+    <!-- T&E UPDATE -->
+    <section id="te-update">
+      <h2 onclick="toggleSection(this)">💰 T&E Update <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <p class="te-subtitle">Q4 FY27 · most recent week: December 4 · 38.0% of quarter elapsed (day 35 of 92) · tracker: FY27-H2 tab · 5 budgets</p>
+        <div class="te-grid">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 70" class="te-donut">
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#E4E9F0" stroke-width="12" />
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#28A745" stroke-width="12"
+                    stroke-dasharray="36.1 120.9" stroke-linecap="round" />
+              <text x="60" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#28A745">23%</text>
+              <text x="60" y="62" text-anchor="middle" font-size="10" fill="#706E6B">$20,537 / $88,000</text>
+            </svg>
+            <div class="donut-label">ALL</div>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 70" class="te-donut">
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#E4E9F0" stroke-width="12" />
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#28A745" stroke-width="12"
+                    stroke-dasharray="56.5 100.5" stroke-linecap="round" />
+              <text x="60" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#28A745">36%</text>
+              <text x="60" y="62" text-anchor="middle" font-size="10" fill="#706E6B">$9,068 / $25,000</text>
+            </svg>
+            <div class="donut-label">EA</div>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 70" class="te-donut">
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#E4E9F0" stroke-width="12" />
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#28A745" stroke-width="12"
+                    stroke-dasharray="44.0 113.0" stroke-linecap="round" />
+              <text x="60" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#28A745">28%</text>
+              <text x="60" y="62" text-anchor="middle" font-size="10" fill="#706E6B">$3,629 / $13,000</text>
+            </svg>
+            <div class="donut-label">BVS</div>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 70" class="te-donut">
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#E4E9F0" stroke-width="12" />
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#28A745" stroke-width="12"
+                    stroke-dasharray="20.4 136.6" stroke-linecap="round" />
+              <text x="60" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#28A745">13%</text>
+              <text x="60" y="62" text-anchor="middle" font-size="10" fill="#706E6B">$4,427 / $35,000</text>
+            </svg>
+            <div class="donut-label">BUILDER</div>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 70" class="te-donut">
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#E4E9F0" stroke-width="12" />
+              <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#28A745" stroke-width="12"
+                    stroke-dasharray="9.4 147.6" stroke-linecap="round" />
+              <text x="60" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#28A745">6%</text>
+              <text x="60" y="62" text-anchor="middle" font-size="10" fill="#706E6B">$558 / $10,000</text>
+            </svg>
+            <div class="donut-label">SLACK/IDO</div>
+          </div>
+        </div>
+        <div class="te-note">
+          All budgets under pace (38% elapsed). Budgets: ALL $88k, EA $25k, BVS $13k, BUILDER $35k, SLACK/IDO $10k.
+          <a href="https://docs.google.com/spreadsheets/d/1rJ7EEq-SImYhnBr8N1KyZHvtzfCZgpDidbFnKviXJjY/edit#gid=1975647821" target="_blank">View tracker</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN DISCUSSION -->
+    <section id="open-discussion">
+      <h2 onclick="toggleSection(this)">💬 Open Discussion <span class="chevron">▼</span></h2>
+      <div class="section-body">
+        <ul class="ann-bullets">
+          <li>Agentforce Operations renamed back to Regrello (fun fact - Regrello means Red, Green Yellow). <a href="https://secure.video.ibm.com/channel/24382618/video/135133835" target="_blank">CKO4 Session</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function toggleSection(h2) {
+      h2.closest('section').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
